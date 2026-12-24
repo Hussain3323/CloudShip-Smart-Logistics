@@ -1,300 +1,106 @@
+ CloudShip — Smart Logistics & Delivery Estimation Platform
 
+A Java-based cloud computing project that calculates shipping costs, compares delivery services and estimates parcel delivery dates through a RESTful API.
 
-\# CloudShip — Smart Logistics \& Delivery Estimation Platform
+Developed using **Spring Boot, Java Swing and Microsoft Azure App Service**.
 
+ Features
 
+- Calculate volumetric and chargeable parcel weight.
+- Generate shipping quotations based on weight and dimensions.
+- Compare STANDARD, EXPRESS and PRIORITY delivery services.
+- Apply destination-based shipping surcharges.
+- Estimate delivery dates while excluding weekends.
+- Validate user inputs and return structured error responses.
+- Access the cloud-hosted REST API through a Java Swing desktop application.
 
-CloudShip is a Java-based logistics application that calculates shipping costs, compares delivery services, and estimates parcel delivery dates through a RESTful API.
+ Technologies Used
 
+| Component | Technologies |
+|---|---|
+| Backend | Java 21, Spring Boot, Maven |
+| Desktop Client | Java Swing, Java HttpClient, Jackson |
+| Cloud Hosting | Microsoft Azure App Service (PaaS) |
+| Testing | JUnit, Postman |
+| Development Tools | IntelliJ IDEA, Git, GitHub |
 
+ Project Structure
 
-The project consists of a Spring Boot backend deployed to Microsoft Azure App Service and a Java Swing desktop client that communicates with the cloud-hosted API over HTTPS.
-
-
-
-\## Features
-
-
-
-\- Volumetric weight calculation
-
-\- Chargeable weight calculation
-
-\- Shipping quotations based on parcel weight and dimensions
-
-\- STANDARD, EXPRESS and PRIORITY delivery services
-
-\- Destination-based surcharges
-
-\- Comparison of shipping options
-
-\- Estimated delivery dates excluding weekends
-
-\- Input validation and structured HTTP error responses
-
-\- Desktop GUI for accessing the cloud-hosted service
-
-
-
-\## Technology Stack
-
-
-
-\*\*Backend\*\*
-
-\- Java 21
-
-\- Spring Boot
-
-\- Maven
-
-\- REST APIs and JSON
-
-\- JUnit testing
-
-
-
-\*\*Desktop Client\*\*
-
-\- Java Swing
-
-\- Java HttpClient
-
-\- Jackson JSON processing
-
-\- SwingWorker for asynchronous requests
-
-
-
-\*\*Cloud\*\*
-
-\- Microsoft Azure App Service (PaaS)
-
-\- Windows, Java 21
-
-\- Azure CLI deployment
-
-\- HTTPS
-
-
-
-\## Project Structure
-
-
-
-```text
 
 CloudShip-Smart-Logistics/
-
 ├── Backend/
-
 │   └── cloudship-backend/
-
-│       ├── src/
-
-│       ├── pom.xml
-
-│       └── mvnw.cmd
-
 ├── Client/
-
 │   └── cloudship-client/
-
-│       ├── src/
-
-│       └── pom.xml
-
 └── README.md
 
-```
 
+REST API Endpoints
 
+The backend exposes six RESTful endpoints under `/api/shipping`.
 
-\## REST API Endpoints
+| Endpoint | Description |
+|---|---|
+| /volumetric-weight` | Calculates volumetric weight |
+| /chargeable-weight` | Determines chargeable parcel weight |
+| /quote` | Generates a shipping quote |
+| /complete-quote` | Generates a detailed shipping quotation |
+| /compare` | Compares available delivery services |
+| /estimate` | Estimates delivery dates |
 
+All endpoints use HTTP GET requests and return JSON responses.
 
+Running the Application
 
-All endpoints use the base path `/api/shipping`.
+Requirements:** Java JDK 21 and Maven.
 
+Backend
 
+Navigate to `Backend/cloudship-backend` and run:
 
-| Method | Endpoint | Description |
+powershell
+.\mvnw.cmd spring-boot:run
 
-|--------|----------|-------------|
 
-| GET | `/volumetric-weight` | Calculate dimensional weight |
+The backend runs locally at `http://localhost:8080`.
 
-| GET | `/chargeable-weight` | Determine chargeable parcel weight |
+Desktop Client
 
-| GET | `/quote` | Calculate an individual shipping quote |
+Open Client/cloudship-client in IntelliJ IDEA, load the Maven dependencies and run the `com.cloudship.Main` class.
 
-| GET | `/complete-quote` | Generate a detailed shipping quote |
+The desktop client is configured to communicate with the Azure-hosted backend.
 
-| GET | `/compare` | Compare available shipping services |
+Testing
 
-| GET | `/estimate` | Calculate delivery-date estimates |
+The backend successfully passed **19 automated tests** covering shipping calculations, input validation, destination surcharges and delivery-date estimation.
 
+API functionality was also verified using Postman, including successful HTTP 200 responses and HTTP 400 error handling.
 
+Cloud Deployment
 
-\## Supported Destinations
+CloudShip was deployed to Microsoft Azure App Service using an executable Spring Boot JAR and Azure CLI.
 
+The deployment uses the Azure Free F1 App Service tier with Java 21.
 
+Current Limitations
 
-\- UK Mainland
+- Shipping rates are illustrative rather than live courier prices.
+- Delivery estimates exclude weekends but not public holidays.
+- No live parcel tracking or courier booking integration.
+- The Free F1 hosting plan has limited resources.
+- Deployment currently uses a manual process.
 
-\- Northern Ireland
+Future Improvements
 
-\- Scottish Highlands
+- Real courier API integration.
+- Automated CI/CD deployment.
+- Enhanced monitoring and security.
+- Improved delivery-date calculations.
 
-\- International
+About This Project
 
+Developed as part of the **BSc (Hons) Computer Science** programme at Leeds Beckett University for the Cloud Computing Development module.
 
+Developer: Syed Ghufran Hussain
 
-\## Running the Backend Locally
-
-
-
-Requirements:
-
-\- Java JDK 21
-
-\- Internet connection for Maven dependencies
-
-
-
-Open a terminal in `Backend/cloudship-backend` and run:
-
-
-
-```powershell
-
-.\\mvnw.cmd spring-boot:run
-
-```
-
-
-
-The API runs locally at:
-
-
-
-`http://localhost:8080/api/shipping`
-
-
-
-\## Running Automated Tests
-
-
-
-From the backend directory:
-
-
-
-```powershell
-
-.\\mvnw.cmd clean test
-
-```
-
-
-
-The backend was verified using 19 automated tests covering shipping calculations, destination surcharges, delivery dates and input validation.
-
-
-
-\## Running the Desktop Client
-
-
-
-Open `Client/cloudship-client` in IntelliJ IDEA.
-
-
-
-Ensure Java 21 and Maven dependencies are configured, then run:
-
-
-
-`com.cloudship.Main`
-
-
-
-The client connects to the Azure-hosted API using HTTPS and displays shipping quotations, service comparisons and delivery estimates.
-
-
-
-\## Cloud Deployment
-
-
-
-The backend was packaged as an executable Spring Boot JAR and deployed to Azure App Service using Azure CLI.
-
-
-
-Deployment platform:
-
-\- Microsoft Azure App Service
-
-\- Java 21
-
-\- Java SE Embedded Web Server
-
-\- Free F1 App Service plan
-
-
-
-The deployment uses manual artifact uploading rather than an automated CI/CD pipeline.
-
-
-
-\## Limitations
-
-
-
-\- Shipping tariffs are illustrative, not live courier prices.
-
-\- Delivery estimates exclude weekends but not public holidays.
-
-\- No real courier tracking or booking integration.
-
-\- Free F1 hosting has resource and scaling limitations.
-
-\- Automated CI/CD and detailed application telemetry are not configured.
-
-
-
-\## Future Improvements
-
-
-
-\- Integrate real courier pricing APIs
-
-\- Add public-holiday-aware delivery calculations
-
-\- Implement automated CI/CD
-
-\- Improve application monitoring
-
-\- Introduce authentication and additional performance tests
-
-
-
-\## Project Context
-
-
-
-Developed as part of the BSc (Hons) Computer Science programme at Leeds Beckett University for the Cloud Computing Development module.
-
-
-
-\## Author
-
-
-
-Syed Ghufran Hussain
-
-
-
-GitHub: https://github.com/Hussain3323
-
-
-
+GitHub: [Hussain3323](https://github.com/Hussain3323)
