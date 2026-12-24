@@ -1,0 +1,31 @@
+
+# Build outputs
+**/target/
+**/build/
+**/out/
+*.class
+
+# IntelliJ IDEA
+**/.idea/
+*.iml
+
+# Local configuration and credentials
+.env
+.env.*
+**/application-local.properties
+**/application-local.yml
+**/application-local.yaml
+**/secrets.properties
+*.pem
+*.key
+
+# Operating system files
+.DS_Store
+Thumbs.db
+
+# University report
+Report.docx
+
+# Log files
+*.log
+  
